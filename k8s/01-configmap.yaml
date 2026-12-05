@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ai-platform-config
+  namespace: ai-platform
+data:
+  DB_JDBC_URL: "jdbc:postgresql://postgres:5432/ai_platform"
+  DB_USERNAME: "platform"
+  HTTP_PORT: "8080"
+  CORS_ORIGINS: "https://YOUR_FRONTEND_DOMAIN"
+  OTEL_ENABLED: "false"
