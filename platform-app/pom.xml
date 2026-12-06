@@ -12,6 +12,7 @@
     <name>Platform Quarkus Application</name>
 
     <dependencies>
+        <dependency><groupId>com.ai.engineering.platform</groupId><artifactId>platform-agent-core</artifactId><version>${project.version}</version></dependency>
         <dependency>
             <groupId>com.ai.engineering.platform</groupId>
             <artifactId>platform-common</artifactId>
@@ -70,6 +71,16 @@
             <groupId>io.quarkus</groupId>
             <artifactId>quarkus-jdbc-h2</artifactId>
             <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.tika</groupId>
+            <artifactId>tika-core</artifactId>
+            <version>2.9.2</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.tika</groupId>
+            <artifactId>tika-parsers-standard-package</artifactId>
+            <version>2.9.2</version>
         </dependency>
     </dependencies>
 

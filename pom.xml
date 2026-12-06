@@ -13,6 +13,7 @@
     <modules>
         <module>platform-common</module>
         <module>platform-domain</module>
+        <module>platform-agent-core</module>
         <module>platform-app</module>
     </modules>
 
