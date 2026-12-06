@@ -20,7 +20,7 @@ spec:
       #   - name: registry-credentials
       containers:
         - name: backend
-          image: YOUR_REGISTRY/ai-platform-backend:0.1.0
+          image: ghcr.io/bheemsingh/ai-platform-backend:af075652e898285d2fe84bc4d6b7e13341096b6c
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
