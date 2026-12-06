@@ -32,10 +32,8 @@ spec:
 
       containers:
         - name: backend
-
           # Backend image published to GitHub Container Registry
-          image: ghcr.io/bheemsingh/ai-platform-backend:982b6009382066eb3c2262ed6b32e5ffb5386760
-
+          image: ghcr.io/bheemsingh/ai-platform-backend:f88966b42261861704616effde60ec9806828c38
           imagePullPolicy: IfNotPresent
 
           ports:
