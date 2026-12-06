@@ -1,4 +1,4 @@
-
+﻿
 # ============================================================
 # AI Platform Backend Deployment
 # File: k8s/03-backend.yaml
@@ -33,7 +33,7 @@ spec:
       containers:
         - name: backend
           # Backend image published to GitHub Container Registry
-          image: ghcr.io/bheemsingh/ai-platform-backend:f88966b42261861704616effde60ec9806828c38
+          image: ghcr.io/bheemsingh/ai-platform-backend:0.1.0
           imagePullPolicy: IfNotPresent
 
           ports:
@@ -110,3 +110,4 @@ spec:
       protocol: TCP
       port: 8080
       targetPort: http
+
