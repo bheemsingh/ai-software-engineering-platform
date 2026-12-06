@@ -35,7 +35,7 @@ abstract class AbstractHttpLlmProvider {
             return mapper.readTree(response.body());
         } catch (LlmException e) {
             throw e;
-        } catch (HttpTimeoutException e) {
+        } catch (java.net.http.HttpTimeoutException e) {
             throw new LlmException("LLM request timed out", e, true, 408);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();

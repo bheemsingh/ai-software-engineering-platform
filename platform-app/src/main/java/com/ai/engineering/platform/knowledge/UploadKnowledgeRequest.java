@@ -1,7 +1,9 @@
 package com.ai.engineering.platform.knowledge;
 
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;\nimport java.util.UUID;
+import jakarta.validation.constraints.Size;
+
+import java.util.UUID;
 
 public record UploadKnowledgeRequest(
         UUID projectId,

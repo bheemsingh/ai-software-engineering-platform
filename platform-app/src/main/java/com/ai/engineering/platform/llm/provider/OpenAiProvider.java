@@ -3,11 +3,11 @@ package com.ai.engineering.platform.llm.provider;
 import com.ai.engineering.platform.llm.api.*;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Singleton;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 import java.time.Duration;
 
-@ApplicationScoped
+@Singleton
 public class OpenAiProvider extends AbstractHttpLlmProvider implements LlmProvider {
     private final String apiKey;
     private final String endpoint;

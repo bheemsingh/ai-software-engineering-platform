@@ -193,3 +193,19 @@ The PostgreSQL container image now uses `pgvector/pgvector:pg16` so Flyway can e
 Module 6 adds OpenAI and Anthropic provider adapters, model selection, prompt versioning,
 retry/fallback, persisted usage and estimated cost tracking, OpenAI embeddings, and a RAG
 answer endpoint. See `docs/development/MODULE-6-LLM-PROMPT-MANAGEMENT.md`.
+
+
+## Module 8 – Workflow Orchestration and Master Agent
+
+Module 8 adds a separate Python 3.12 FastAPI service using LangGraph and PostgreSQL checkpoints. The Master Agent creates a bounded JSON plan through the existing Quarkus Module 6 LLM API. Plan validation checks unique keys and dependency ordering. Independent specialist steps can run concurrently; dependent steps wait for successful prerequisites. Workflow records and LangGraph checkpoints are persisted in the existing PostgreSQL database.
+
+- Service source: `workflow-orchestrator/`
+- API docs: `http://localhost:8090/docs`
+- Health: `http://localhost:8090/health`
+- Workflow API: `POST /api/v1/workflows`, `POST /api/v1/workflows/{id}/execute`, `GET /api/v1/workflows/{id}`, `POST /api/v1/workflows/{id}/approve`
+- Human approval: optional plan approval gate, with durable LangGraph resume.
+- Local setup and PowerShell examples: `workflow-orchestrator/README.md`
+- Docker Compose includes the orchestrator service.
+- Kubernetes manifest: `k8s/05-workflow-orchestrator.yaml`
+
+**Module 8 implementation boundary:** The existing Module 4 handlers are starter adapters and do not yet call an LLM. Module 8 therefore invokes the Module 6 LLM API directly for specialist steps; `agent_key` labels the specialist role. The planner does not execute Module 5 tools, shell commands, repository changes or deployments. Authentication, authorization, multi-replica worker claiming, active-run cancellation and reviewer identity are not yet production-ready.

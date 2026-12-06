@@ -67,3 +67,23 @@ Apply `k8s/04-ingress.example.yaml` only after installing/configuring an Ingress
 - Set CPU/memory requests and limits based on load testing. Add autoscaling only after resource metrics are available.
 - Flyway migrations run at application startup. For larger production rollouts, consider a separate migration Job and backward-compatible schema changes before scaling application replicas.
 - This deployment includes only the current Quarkus API and PostgreSQL. The Python/LangGraph service, React frontend, Kafka, and agent workers should be added as separate Deployments/Services when those modules are implemented.
+
+
+## Module 8 workflow orchestrator
+
+Build and publish a separate image from the repository root:
+
+```powershell
+docker build -t YOUR_REGISTRY/ai-platform-workflow-orchestrator:0.8.0 ./workflow-orchestrator
+docker push YOUR_REGISTRY/ai-platform-workflow-orchestrator:0.8.0
+```
+
+Update the image in `05-workflow-orchestrator.yaml`, then deploy:
+
+```powershell
+kubectl apply -f k8s/05-workflow-orchestrator.yaml
+kubectl rollout status deployment/ai-platform-workflow-orchestrator -n ai-platform
+kubectl port-forward service/ai-platform-workflow-orchestrator 8090:8090 -n ai-platform
+```
+
+The orchestrator uses the existing PostgreSQL service and Quarkus backend. Keep one replica until a durable worker queue and distributed execution-claim mechanism are implemented.

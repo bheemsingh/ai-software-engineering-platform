@@ -1,6 +1,7 @@
 package com.ai.engineering.platform.knowledge;
 
 import com.ai.engineering.platform.llm.api.LlmRequest;
+import com.ai.engineering.platform.llm.api.LlmResponse;
 import com.ai.engineering.platform.llm.service.LlmService;
 import jakarta.enterprise.context.ApplicationScoped;
 import java.util.Map;
