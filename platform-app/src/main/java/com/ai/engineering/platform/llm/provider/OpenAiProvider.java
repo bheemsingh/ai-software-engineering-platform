@@ -12,7 +12,10 @@ public class OpenAiProvider extends AbstractHttpLlmProvider implements LlmProvid
     private final String apiKey;
     private final String endpoint;
     public OpenAiProvider(ObjectMapper mapper,
-            @ConfigProperty(name="llm.openai.api-key", defaultValue="") String apiKey,
+                          @ConfigProperty(
+                                  name = "llm.openai.api-key",
+                                  defaultValue = "__NOT_CONFIGURED__"
+                          ) String apiKey,
             @ConfigProperty(name="llm.openai.endpoint", defaultValue="https://api.openai.com/v1/chat/completions") String endpoint,
             @ConfigProperty(name="llm.request.timeout-seconds", defaultValue="90") int timeout) {
         super(mapper, Duration.ofSeconds(timeout));
@@ -20,7 +23,7 @@ public class OpenAiProvider extends AbstractHttpLlmProvider implements LlmProvid
     }
     @Override public String name() { return "openai"; }
     @Override public LlmResponse complete(ProviderRequest request) {
-        if (apiKey == null || apiKey.isBlank()) throw new LlmException("OPENAI_API_KEY is not configured", false, 500);
+        if (apiKey == null || apiKey.isBlank()  || "__NOT_CONFIGURED__".equals(apiKey)) throw new LlmException("OPENAI_API_KEY is not configured", false, 500);
         try {
             ObjectNode body = mapper.createObjectNode();
             body.put("model", request.model());

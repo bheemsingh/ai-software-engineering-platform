@@ -27,8 +27,8 @@ spec:
 
     spec:
       # GHCR authentication
-      imagePullSecrets:
-        - name: ghcr-secret
+      #imagePullSecrets:
+        #-5 name: ghcr-secret
 
       containers:
         - name: backend
@@ -53,6 +53,20 @@ spec:
                 secretKeyRef:
                   name: ai-platform-db-secret
                   key: password
+
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: ai-platform-llm-secret
+                  key: openai-api-key
+                  optional: true
+
+            - name: ANTHROPIC_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: ai-platform-llm-secret
+                  key: anthropic-api-key
+                  optional: true
 
           # Readiness probe
           readinessProbe:

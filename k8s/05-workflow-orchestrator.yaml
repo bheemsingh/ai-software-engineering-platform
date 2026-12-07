@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: workflow-orchestrator
-          image: YOUR_REGISTRY/ai-platform-workflow-orchestrator:0.8.0
+          image: ghcr.io/bheemsingh/ai-platform-workflow-orchestrator:0.8.0
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

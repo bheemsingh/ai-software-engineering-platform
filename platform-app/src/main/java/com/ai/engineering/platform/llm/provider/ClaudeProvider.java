@@ -14,7 +14,10 @@ public class ClaudeProvider extends AbstractHttpLlmProvider implements LlmProvid
     private final String endpoint;
     private final String apiVersion;
     public ClaudeProvider(ObjectMapper mapper,
-            @ConfigProperty(name="llm.claude.api-key", defaultValue="") String apiKey,
+                          @ConfigProperty(
+                                  name = "llm.claude.api-key",
+                                  defaultValue = "__NOT_CONFIGURED__"
+                          ) String apiKey,
             @ConfigProperty(name="llm.claude.endpoint", defaultValue="https://api.anthropic.com/v1/messages") String endpoint,
             @ConfigProperty(name="llm.claude.api-version", defaultValue="2023-06-01") String apiVersion,
             @ConfigProperty(name="llm.request.timeout-seconds", defaultValue="90") int timeout) {
@@ -23,7 +26,8 @@ public class ClaudeProvider extends AbstractHttpLlmProvider implements LlmProvid
     }
     @Override public String name() { return "claude"; }
     @Override public LlmResponse complete(ProviderRequest request) {
-        if (apiKey == null || apiKey.isBlank()) throw new LlmException("ANTHROPIC_API_KEY is not configured", false, 500);
+
+        if (apiKey == null || apiKey.isBlank() || "__NOT_CONFIGURED__".equals(apiKey)) throw new LlmException("ANTHROPIC_API_KEY is not configured", false, 500);
         try {
             ObjectNode body = mapper.createObjectNode();
             body.put("model", request.model());
